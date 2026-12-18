@@ -1,0 +1,22 @@
+{
+  "schema": "ovk.manifest.v1",
+  "name": "ovk-fixed-detector-demo",
+  "description": "Synthetic demo model that always emits two boxes.",
+  "task": "detection",
+  "labels": [
+    "box",
+    "circle"
+  ],
+  "input": {
+    "size": [
+      64,
+      64
+    ],
+    "resize": "letterbox"
+  },
+  "params": {
+    "format": "yolov8",
+    "confidence": 0.25,
+    "iou": 0.45
+  }
+}

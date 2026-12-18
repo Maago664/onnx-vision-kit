@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ovk-embedding-example"
+version = "0.1.0"
+description = "Minimal downstream project that plugs a custom adapter into ONNX Vision Kit."
+requires-python = ">=3.10"
+dependencies = ["onnx-vision-kit"]
+
+[project.entry-points."onnx_vision_kit.adapters"]
+embedding = "demo_plugin.plugin"
+
+[tool.setuptools.packages.find]
+where = ["src"]

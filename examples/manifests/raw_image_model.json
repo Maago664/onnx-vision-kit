@@ -1,0 +1,11 @@
+{
+  "schema": "ovk.manifest.v1",
+  "name": "raw-image-model",
+  "description": "Fallback for unfamiliar image-in/model-out ONNX graphs. Set input.size for dynamic-shape models.",
+  "task": "raw",
+  "input": {
+    "size": [224, 224],
+    "resize": "stretch"
+  },
+  "params": {}
+}

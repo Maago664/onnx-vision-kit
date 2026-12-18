@@ -1,0 +1,18 @@
+{
+  "schema": "ovk.manifest.v1",
+  "name": "segmentation-template",
+  "description": "Semantic segmentation template. Provide labels inline or use labels_file with one line per class channel.",
+  "task": "segmentation",
+  "input": {
+    "size": [512, 512],
+    "resize": "stretch",
+    "scale": 0.00392156862745098
+  },
+  "params": {
+    "mode": "auto",
+    "threshold": 0.5,
+    "activation": "auto",
+    "output_layout": "auto",
+    "overlay_alpha": 0.45
+  }
+}

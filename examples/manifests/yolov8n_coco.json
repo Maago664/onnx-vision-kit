@@ -1,0 +1,22 @@
+{
+  "schema": "ovk.manifest.v1",
+  "name": "yolov8n-coco",
+  "description": "YOLOv8/YOLO11-style detector exported from Ultralytics with 80 COCO classes. Rename the sidecar to match your model file.",
+  "task": "detection",
+  "labels_file": "coco80.txt",
+  "input": {
+    "size": [640, 640],
+    "resize": "letterbox",
+    "layout": "nchw",
+    "color": "rgb",
+    "scale": 0.00392156862745098
+  },
+  "params": {
+    "format": "yolov8",
+    "confidence": 0.25,
+    "iou": 0.45,
+    "max_detections": 300,
+    "agnostic_nms": false,
+    "normalized_boxes": "auto"
+  }
+}

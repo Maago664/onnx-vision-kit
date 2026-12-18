@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ONNX Vision Kit manifest",
+  "description": "Optional sidecar configuration for an ONNX vision model.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "type": "string",
+      "pattern": "^ovk\\.manifest",
+      "default": "ovk.manifest.v1"
+    },
+    "name": { "type": ["string", "null"] },
+    "description": { "type": "string", "default": "" },
+    "version": { "type": ["string", "number"], "default": "1" },
+    "task": { "type": "string", "minLength": 1, "default": "auto" },
+    "labels": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "labels_file": { "type": "string" },
+    "plugins": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "input": { "$ref": "#/$defs/input" },
+    "params": { "type": "object" }
+  },
+  "$defs": {
+    "numberList": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": { "type": "number" }
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": ["string", "null"] },
+        "size": {
+          "type": ["array", "null"],
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "integer", "minimum": 1 }
+        },
+        "layout": { "enum": ["auto", "nchw", "nhwc"], "default": "auto" },
+        "color": { "enum": ["rgb", "bgr", "gray"], "default": "rgb" },
+        "resize": {
+          "enum": ["auto", "stretch", "letterbox", "center_crop"],
+          "default": "auto"
+        },
+        "scale": { "type": "number", "default": 0.00392156862745098 },
+        "mean": {
+          "anyOf": [{ "$ref": "#/$defs/numberList" }, { "type": "null" }]
+        },
+        "std": {
+          "anyOf": [{ "$ref": "#/$defs/numberList" }, { "type": "null" }]
+        },
+        "dtype": { "enum": ["float32", "float16"], "default": "float32" },
+        "interpolation": {
+          "enum": ["nearest", "bilinear", "bicubic", "lanczos"],
+          "default": "bilinear"
+        },
+        "pad_value": { "type": "integer", "minimum": 0, "maximum": 255, "default": 114 },
+        "crop_ratio": { "type": "number", "minimum": 1.0, "default": 1.0 }
+      }
+    }
+  }
+}

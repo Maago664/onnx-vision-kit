@@ -1,0 +1,13 @@
+{
+  "schema": "ovk.manifest.v1",
+  "name": "my-embedding-model",
+  "description": "Example manifest for the downstream embedding adapter.",
+  "task": "embedding",
+  "input": {
+    "size": [224, 224],
+    "resize": "stretch"
+  },
+  "params": {
+    "l2_normalize": true
+  }
+}

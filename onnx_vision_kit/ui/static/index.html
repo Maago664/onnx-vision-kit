@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ONNX Vision Kit local workbench: inspect and run ONNX vision models in your browser.">
+  <title>ONNX Vision Kit</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="ONNX Vision Kit home">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0c121b"/>
+          <rect x="1" y="1" width="62" height="62" rx="13" fill="none" stroke="#c6f24e" stroke-opacity=".35" stroke-width="2"/>
+          <path d="M16 24V16h8M48 24V16h-8M16 40v8h8M48 40v8h-8" fill="none" stroke="#c6f24e" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="32" cy="32" r="9" fill="none" stroke="#c6f24e" stroke-width="3.5"/>
+          <circle cx="32" cy="32" r="3" fill="#c6f24e"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">ONNX Vision Kit</span>
+          <span class="brand-tag">model-agnostic vision workbench</span>
+        </span>
+      </a>
+      <div class="topbar-meta">
+        <span class="chip" id="provider-chip"><span class="dot"></span><span id="provider-text">connecting</span></span>
+        <span class="chip chip-muted" id="version-chip">v-</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <section class="card">
+          <div class="card-head">
+            <span class="eyebrow">Model</span>
+            <button class="icon-btn" id="refresh-models" type="button" title="Refresh model list" aria-label="Refresh model list">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.34 5.66M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <label class="field-label" for="model-select">ONNX file</label>
+          <select id="model-select" class="select"></select>
+          <p class="hint" id="models-hint">Scanning models directory…</p>
+          <div id="model-info" class="model-info" hidden></div>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><span class="eyebrow">Run settings</span></div>
+          <label class="field-label" for="task-select">Task adapter</label>
+          <select id="task-select" class="select"></select>
+          <p class="hint" id="task-hint">Auto uses the manifest task, model metadata, then a conservative shape heuristic.</p>
+          <label class="field-label" for="params-input">Adapter params (JSON)</label>
+          <textarea id="params-input" class="code-input" rows="4" spellcheck="false" placeholder="{}"></textarea>
+          <details class="details">
+            <summary>Manifest override</summary>
+            <p class="hint">Optional JSON object. Inline <code>labels</code> only; <code>labels_file</code> and <code>plugins</code> are disabled in the browser.</p>
+            <textarea id="manifest-input" class="code-input" rows="7" spellcheck="false" placeholder='{"task": "detection"}'></textarea>
+          </details>
+        </section>
+
+        <section class="card card-quiet">
+          <span class="eyebrow">Built to be forked</span>
+          <ol class="steps">
+            <li>Use the CLI, Python API or this UI as a working baseline.</li>
+            <li>Add a task adapter or renderer without touching the core.</li>
+            <li>Ship it inside your own vision product.</li>
+          </ol>
+          <p class="hint">See the README and <code>docs/</code> in the repository for extension guides.</p>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <div class="stage-grid">
+          <section class="card stage">
+            <div class="card-head">
+              <span class="eyebrow">Input</span>
+              <span class="chip chip-muted" id="input-meta">no image</span>
+            </div>
+            <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose or drop an image">
+              <input type="file" id="file-input" accept="image/*" hidden>
+              <div class="dropzone-empty" id="dropzone-empty">
+                <div class="drop-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 16V5m0 0L7.5 9.5M12 5l4.5 4.5M4 16.5V18a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <p class="drop-title">Drop an image here</p>
+                <p class="hint">or click to browse &middot; PNG, JPG, WebP, BMP</p>
+              </div>
+              <img id="input-preview" alt="Selected input image" hidden>
+            </div>
+          </section>
+
+          <section class="card stage">
+            <div class="card-head">
+              <span class="eyebrow">Result</span>
+              <span class="chip" id="result-chip" hidden></span>
+            </div>
+            <div class="result-box">
+              <div class="result-empty" id="result-empty">
+                <p class="drop-title">Nothing yet</p>
+                <p class="hint">Run inference to see the annotated output.</p>
+              </div>
+              <img id="result-image" alt="Annotated inference result" hidden>
+            </div>
+            <div class="result-actions">
+              <button class="btn btn-primary" id="run-btn" type="button" disabled>Run inference</button>
+              <a class="btn btn-ghost" id="download-image" hidden download="result.annotated.png">Download image</a>
+              <span class="status" id="status" role="status"></span>
+            </div>
+          </section>
+        </div>
+
+        <section class="card report-card">
+          <div class="card-head">
+            <span class="eyebrow">Report</span>
+            <div class="report-actions">
+              <button class="btn btn-small btn-ghost" id="copy-report" type="button" disabled>Copy JSON</button>
+              <button class="btn btn-small btn-ghost" id="download-report" type="button" disabled>Download JSON</button>
+            </div>
+          </div>
+          <pre class="report" id="report"><span class="report-placeholder">The JSON report will appear here.</span></pre>
+        </section>
+      </section>
+    </main>
+
+    <footer class="footer">ONNX Vision Kit &mdash; a hackable foundation for ONNX vision applications.</footer>
+  </div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

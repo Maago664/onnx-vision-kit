@@ -1,0 +1,22 @@
+{
+  "schema": "ovk.manifest.v1",
+  "name": "ovk-color-classifier-demo",
+  "description": "Synthetic demo model that classifies the dominant RGB channel.",
+  "task": "classification",
+  "labels": [
+    "red",
+    "green",
+    "blue"
+  ],
+  "input": {
+    "size": [
+      8,
+      8
+    ],
+    "resize": "stretch"
+  },
+  "params": {
+    "top_k": 3,
+    "activation": "auto"
+  }
+}
